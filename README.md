@@ -67,7 +67,26 @@ The main comparator target `Cereceda.Verified.exact_extrema` assumes only n ≥ 
 
 The auxiliary reduction lemmas accept explicit sufficient hypotheses. Classification.lean proves the result directly from graph hypotheses. There is no external tree database, exhaustive tree search or trusted evaluation of the manuscript's numerical checks. Small fixed identities and individual shapes are checked in the kernel.
 
-The scope excludes the general Cereceda conjecture and any claim of priority. The full small-order table and the extrema for general connected bipartite graphs are outside this theorem. The connected bipartite results cover mixing and pairwise distance under the stated graph hypotheses.
+## Small trees
+
+The offset H = floor((3r−3)/2) also works at r = 1 and 2. The following rows hold for every positive r.
+
+| Tree | Diameter |
+|---|---|
+| One or two vertices | floor(3(r+n)/2) |
+| Three vertices | H + 6 |
+| Four vertices, star | H + 8 |
+| Four vertices, path | H + 9 |
+
+SmallComplete.lean proves the complete graph calculation with spare colours. SmallShapes.lean and SmallPath.lean classify the remaining shapes and compute the values.
+
+## Connected bipartite graphs
+
+For a connected bipartite graph G with at least two vertices, assume the three-colouring graph is connected. For any spanning tree T, the distance in the clique join of G equals the corresponding distance in the clique join of T for endpoints proper on the larger graph. Bipartite.lean proves this by extending lifts and gates.
+
+For n ≥ 5 the same greatest diameter as in the tree table follows, including attainment. Every spanning tree of a maximizer must be an extremal tree. The bipartite minimum and the full classification of bipartite equality cases are outside the proved scope.
+
+The repository makes no claim to the general Cereceda conjecture or to priority.
 
 ## Verification
 

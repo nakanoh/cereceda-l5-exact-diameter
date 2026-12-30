@@ -17,6 +17,9 @@ name = "Arithmetic"
 name = "Audit"
 
 [[lean_lib]]
+name = "Bipartite"
+
+[[lean_lib]]
 name = "Bounds"
 
 [[lean_lib]]
@@ -147,6 +150,15 @@ name = "SixLevels"
 
 [[lean_lib]]
 name = "SixTables"
+
+[[lean_lib]]
+name = "SmallComplete"
+
+[[lean_lib]]
+name = "SmallPath"
+
+[[lean_lib]]
+name = "SmallShapes"
 
 [[lean_lib]]
 name = "Solution"

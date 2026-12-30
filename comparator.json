@@ -35,7 +35,15 @@
     "Cereceda.Verified.one_classification",
     "Cereceda.Verified.two_classification",
     "Cereceda.Verified.many_classification",
-    "Cereceda.Verified.exact_extrema"
+    "Cereceda.Verified.exact_extrema",
+    "Cereceda.Verified.small_complete_join",
+    "Cereceda.Verified.order_three",
+    "Cereceda.Verified.order_four",
+    "Cereceda.Verified.lift_criterion",
+    "Cereceda.Verified.spanning_tree_distance",
+    "Cereceda.Verified.bipartite_upper",
+    "Cereceda.Verified.bipartite_attainment",
+    "Cereceda.Verified.spanning_tree_necessary"
   ],
   "permitted_axioms": [
     "propext",

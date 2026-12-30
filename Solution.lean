@@ -1,5 +1,7 @@
 module
-public import Classification
+public import Bipartite
+public import SmallPath
+public import SmallComplete
 public import Rigidity
 public import Final
 
@@ -172,5 +174,45 @@ theorem many_classification (hn : 5 ≤ n) (ht : T.IsTree) (hr : 3 ≤ r) :
 
 theorem exact_extrema (hn : 5 ≤ n) (hr : 1 ≤ r) : ExactExtrema n r :=
   Cereceda.exact_extrema hn hr
+
+theorem small_complete_join (hn : 1 ≤ n) (hu : n ≤ 2) (ht : T.IsTree) (hr : 1 ≤ r) :
+    Diameter T r (3*(r+n)/2) :=
+  Cereceda.small_complete ht hn hu hr
+
+theorem order_three {G : SimpleGraph (Fin 3)} (ht : G.IsTree) (hr : 1 ≤ r) :
+    Star G ∧ Diameter G r (H r + 6) :=
+  SmallPath.three ht hr
+
+theorem order_four {G : SimpleGraph (Fin 4)} (ht : G.IsTree) (hr : 1 ≤ r) :
+    (Star G ∨ Path G) ∧ ∃ d, Diameter G r d ∧ (d = H r + 8 ↔ Star G) ∧
+      (d = H r + 9 ↔ Path G) :=
+  ⟨four_star_or_path ht, SmallPath.four ht hr⟩
+
+theorem lift_criterion (hc : T.Connected) (hs : SplitSide T s) :
+    Lifts T ↔ Mixing T 3 :=
+  lifts_iff hc hs
+
+theorem spanning_tree_distance {G : SimpleGraph (Fin n)} {x y : State r (Fin n)}
+    (hn : 2 ≤ n) (hc : G.Connected) (hs : SplitSide G s)
+    (hm : Mixing G 3) (ht : T.IsTree) (le : T ≤ G)
+    (hx : IsProper (join r G) x) (hy : IsProper (join r G) y) :
+    ReachableIn (join r G) x y m ↔ ReachableIn (join r T) x y m :=
+  Bipartite.via_tree hn hc hs hm ht le hx hy
+
+theorem bipartite_upper {G : SimpleGraph (Fin n)} (hn : 5 ≤ n) (hr : 1 ≤ r)
+    (hc : G.Connected) (hs : SplitSide G s) (hm : Mixing G 3) :
+    ∃ d ≤ high n r, Diameter G r d :=
+  Bipartite.upper hn hr hc hs hm
+
+theorem bipartite_attainment (hn : 5 ≤ n) (hr : 1 ≤ r) :
+    ∃ (G : SimpleGraph (Fin n)) (s : Fin n → Bool),
+      G.Connected ∧ SplitSide G s ∧ Mixing G 3 ∧ Diameter G r (high n r) :=
+  Bipartite.attained hn hr
+
+theorem spanning_tree_necessary {G : SimpleGraph (Fin n)} (hn : 5 ≤ n) (hr : 1 ≤ r)
+    (hc : G.Connected) (hs : SplitSide G s) (hm : Mixing G 3)
+    (hd : Diameter G r (high n r)) (ht : T.IsTree) (le : T ≤ G) :
+    MaximumShape T r :=
+  Bipartite.necessary hn hr hc hs hm hd ht le
 
 end Cereceda.Verified

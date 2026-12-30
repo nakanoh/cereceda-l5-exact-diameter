@@ -35,3 +35,11 @@ import Solution
 #print axioms Cereceda.Verified.two_classification
 #print axioms Cereceda.Verified.many_classification
 #print axioms Cereceda.Verified.exact_extrema
+#print axioms Cereceda.Verified.small_complete_join
+#print axioms Cereceda.Verified.order_three
+#print axioms Cereceda.Verified.order_four
+#print axioms Cereceda.Verified.lift_criterion
+#print axioms Cereceda.Verified.spanning_tree_distance
+#print axioms Cereceda.Verified.bipartite_upper
+#print axioms Cereceda.Verified.bipartite_attainment
+#print axioms Cereceda.Verified.spanning_tree_necessary

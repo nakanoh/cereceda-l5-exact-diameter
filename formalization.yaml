@@ -43,7 +43,7 @@ sources:
     sha256: f53aefb5e25834a55f8670eea831c88159fa15e006e28c941c525350e30da1d6
     path: proof.md
     proof_sha256: fa8fb82428206fe6d779a86478fee8bf8affd2523cee8137d67a5462056e0b05
-    note: Main theorem for n at least five, and the recurrence for n at least two.
+    note: Main theorem for n at least five, the recurrence, the small-order table and selected bipartite results.
 automation:
   methods:
     - method: agent
@@ -58,9 +58,9 @@ review:
   reviewers: []
   notes: Automated checks and source comparison only. No independent expert sign-off.
 fidelity:
-  divergences: Labelled trees on Fin n, with equality classes up to isomorphism. The full small-order and bipartite tables are outside the main theorem.
+  divergences: Labelled trees on Fin n, with equality classes up to isomorphism. Bipartite extension covers distance, maximum and a necessary equality condition. The bipartite minimum and full equality classification are excluded.
 status:
-  scope: SELF-CONTAINED / EXPLICIT for the main tree theorem, recurrence and diameter formulas.
+  scope: SELF-CONTAINED / EXPLICIT for the tree extrema, recurrence, small-order table and stated bipartite results.
   sorry_count: 0
   sorry_in_definitions: 0
   axioms: ["propext", "Quot.sound", "Classical.choice"]
@@ -142,3 +142,11 @@ formalization:
     - Cereceda.Verified.two_classification
     - Cereceda.Verified.many_classification
     - Cereceda.Verified.exact_extrema
+    - Cereceda.Verified.small_complete_join
+    - Cereceda.Verified.order_three
+    - Cereceda.Verified.order_four
+    - Cereceda.Verified.lift_criterion
+    - Cereceda.Verified.spanning_tree_distance
+    - Cereceda.Verified.bipartite_upper
+    - Cereceda.Verified.bipartite_attainment
+    - Cereceda.Verified.spanning_tree_necessary
