@@ -70,7 +70,9 @@ def metadata():
     readme = text("README.md")
     license_text = text("LICENSE")
     require("\u306a\u304b\u306e" not in readme, "README language")
-    require("CONDITIONAL / EXPLICIT" in readme[:256], "README scope")
+    require(readme.startswith("**SELF-CONTAINED / EXPLICIT**"), "README scope")
+    require(doc["status"]["scope"].startswith("SELF-CONTAINED / EXPLICIT"), "declared scope")
+    require("Cereceda.Verified.exact_extrema" in config()["theorem_names"], "classification target")
     require("Copyright 2026 Hirofumi Nakano" in license_text, "license attribution")
     require("Apache License" in license_text and "Version 2.0" in license_text, "license text")
     for invalid in ("[yyyy]", "[name of copyright owner]", "\u306a\u304b\u306e", "nakanoh"):

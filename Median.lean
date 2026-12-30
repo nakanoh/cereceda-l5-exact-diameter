@@ -210,7 +210,7 @@ private theorem parity_side (hc : T.Connected) (hs : SplitSide T s)
       omega
   exact (walk (hc a b).some).mp he
 
-private theorem door_of_level (hn : 2 ≤ n) (ht : T.IsTree) (hs : SplitSide T s)
+theorem door_of_level (hn : 2 ≤ n) (ht : T.IsTree) (hs : SplitSide T s)
     (hh : Height.Slope T h) (j : ℤ) : ∃ u : Door, u.paint ∘ s = Height.tone (level h j) := by
   obtain ⟨a,b,e,ha,hb⟩ := oriented_edge hs (has_edge hn ht)
   let c := Height.tone (level h j)

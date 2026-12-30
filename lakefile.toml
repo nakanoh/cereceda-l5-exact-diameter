@@ -8,6 +8,9 @@ scope = "leanprover-community"
 rev = "v4.36.0"
 
 [[lean_lib]]
+name = "Almost"
+
+[[lean_lib]]
 name = "Arithmetic"
 
 [[lean_lib]]
@@ -17,10 +20,16 @@ name = "Audit"
 name = "Bounds"
 
 [[lean_lib]]
+name = "Central"
+
+[[lean_lib]]
 name = "Centroid"
 
 [[lean_lib]]
 name = "Challenge"
+
+[[lean_lib]]
+name = "Classification"
 
 [[lean_lib]]
 name = "Clique"
@@ -32,16 +41,31 @@ name = "Connected"
 name = "Contraction"
 
 [[lean_lib]]
+name = "Ends"
+
+[[lean_lib]]
+name = "Exceptions"
+
+[[lean_lib]]
+name = "ExchangeTwo"
+
+[[lean_lib]]
 name = "Extrema"
 
 [[lean_lib]]
 name = "Final"
 
 [[lean_lib]]
+name = "Five"
+
+[[lean_lib]]
 name = "GateExtra"
 
 [[lean_lib]]
 name = "Gates"
+
+[[lean_lib]]
+name = "Grow"
 
 [[lean_lib]]
 name = "Height"
@@ -53,16 +77,28 @@ name = "HeightExtra"
 name = "Lower"
 
 [[lean_lib]]
+name = "MarkedTwo"
+
+[[lean_lib]]
 name = "Median"
 
 [[lean_lib]]
 name = "Model"
 
 [[lean_lib]]
+name = "OddTwo"
+
+[[lean_lib]]
 name = "One"
 
 [[lean_lib]]
+name = "Opposite"
+
+[[lean_lib]]
 name = "Pairing"
+
+[[lean_lib]]
+name = "Partner"
 
 [[lean_lib]]
 name = "Profiles"
@@ -77,10 +113,34 @@ name = "Results"
 name = "Rigidity"
 
 [[lean_lib]]
+name = "Rows"
+
+[[lean_lib]]
 name = "Selection"
 
 [[lean_lib]]
+name = "SevenTwo"
+
+[[lean_lib]]
 name = "Shapes"
+
+[[lean_lib]]
+name = "Sharp"
+
+[[lean_lib]]
+name = "SharpTwo"
+
+[[lean_lib]]
+name = "ShortOne"
+
+[[lean_lib]]
+name = "ShortRays"
+
+[[lean_lib]]
+name = "ShortRows"
+
+[[lean_lib]]
+name = "ShortShapes"
 
 [[lean_lib]]
 name = "SixLevels"
@@ -92,10 +152,16 @@ name = "SixTables"
 name = "Solution"
 
 [[lean_lib]]
+name = "Spread"
+
+[[lean_lib]]
 name = "Star"
 
 [[lean_lib]]
 name = "StarProof"
+
+[[lean_lib]]
+name = "Start"
 
 [[lean_lib]]
 name = "Three"
@@ -105,3 +171,9 @@ name = "TwinProof"
 
 [[lean_lib]]
 name = "Two"
+
+[[lean_lib]]
+name = "Unmarked"
+
+[[lean_lib]]
+name = "Witness"

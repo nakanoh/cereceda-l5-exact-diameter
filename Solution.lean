@@ -1,5 +1,5 @@
 module
-public import Results
+public import Classification
 public import Rigidity
 public import Final
 
@@ -137,10 +137,40 @@ theorem full_exchange_necessary (hn : 5 ≤ n) (ht : T.IsTree) (hs : SplitSide T
     (e : F T s 3 = n + U3 n) : MaxMany T :=
   Median.F_three_necessary hn ht hs e
 
-/- The extremal classification is conditional on the displayed inputs. -/
-theorem conditional_extrema (hn : 5 ≤ n) (hr : 1 ≤ r)
-    (upper : ∀ G : SimpleGraph (Fin n), G.IsTree → ∃ s, SplitSide G s ∧ UpperProfiles G s) :
-    ExactExtrema n r :=
-  from_upper hn hr upper
+theorem common_upper_bound (hn : 2 ≤ n) (ht : T.IsTree) (hs : SplitSide T s) :
+    F T s 0 ≤ M n + 2 :=
+  Spread.zero_upper hn ht hs
+
+theorem full_exchange_exact (hn : 5 ≤ n) (ht : T.IsTree) (hs : SplitSide T s) :
+    F T s 3 ≤ n+U3 n ∧ (F T s 3 = n+U3 n ↔ MaxMany T) :=
+  Median.F_three_exact hn ht hs
+
+theorem all_maximizers (hn : 5 ≤ n) (ht : T.IsTree) (hr : 1 ≤ r) :
+    Diameter T r (high n r) ↔ MaximumShape T r :=
+  high_iff hn ht hr
+
+theorem maximum_exists (hn : 5 ≤ n) (hr : 1 ≤ r) :
+    ∃ G : SimpleGraph (Fin n), G.IsTree ∧ Diameter G r (high n r) :=
+  high_attained hn hr
+
+theorem one_classification (hn : 5 ≤ n) (ht : T.IsTree) :
+    ∃ d, Diameter T 1 d ∧ 2*n ≤ d ∧ d ≤ M n+4+bonus n ∧
+      (d = 2*n ↔ Star T ∨ Twin T) ∧ (d = M n+4+bonus n ↔ MaxOne T) := by
+  simpa [Classified,low,high,H,MinimumShape,MaximumShape] using sharp_tree hn ht (le_refl 1)
+
+theorem two_classification (hn : 5 ≤ n) (ht : T.IsTree) :
+    ∃ d, Diameter T 2 d ∧ 2*n+1 ≤ d ∧ d ≤ M n+n/2+4 ∧
+      (d = 2*n+1 ↔ Star T) ∧ (d = M n+n/2+4 ↔ MaxTwo T) := by
+  simpa [Classified,low,high,H,MinimumShape,MaximumShape,add_comm 1] using
+    sharp_tree hn ht (by decide : 1 ≤ 2)
+
+theorem many_classification (hn : 5 ≤ n) (ht : T.IsTree) (hr : 3 ≤ r) :
+    ∃ d, Diameter T r d ∧ H r+2*n ≤ d ∧ d ≤ H r+n+M n+eta n ∧
+      (d = H r+2*n ↔ Star T) ∧ (d = H r+n+M n+eta n ↔ MaxMany T) := by
+  simpa [Classified,low,high,MinimumShape,MaximumShape,show r ≠ 1 by omega,
+    show r ≠ 2 by omega] using sharp_tree hn ht (show 1 ≤ r by omega)
+
+theorem exact_extrema (hn : 5 ≤ n) (hr : 1 ≤ r) : ExactExtrema n r :=
+  Cereceda.exact_extrema hn hr
 
 end Cereceda.Verified

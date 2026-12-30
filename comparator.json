@@ -28,7 +28,14 @@
     "Cereceda.Verified.equal_branches",
     "Cereceda.Verified.full_exchange_upper",
     "Cereceda.Verified.full_exchange_necessary",
-    "Cereceda.Verified.conditional_extrema"
+    "Cereceda.Verified.common_upper_bound",
+    "Cereceda.Verified.full_exchange_exact",
+    "Cereceda.Verified.all_maximizers",
+    "Cereceda.Verified.maximum_exists",
+    "Cereceda.Verified.one_classification",
+    "Cereceda.Verified.two_classification",
+    "Cereceda.Verified.many_classification",
+    "Cereceda.Verified.exact_extrema"
   ],
   "permitted_axioms": [
     "propext",

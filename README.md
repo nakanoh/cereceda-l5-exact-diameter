@@ -1,4 +1,4 @@
-**CONDITIONAL / EXPLICIT** for the extremal classification. **SELF-CONTAINED / EXPLICIT** for the exact distance and diameter formulas, recurrence, minimum and all minimizers.
+**SELF-CONTAINED / EXPLICIT** for the tree theorem, including existence, both extremal values and all equality cases at n ≥ 5.
 
 # Recolouring a clique joined to a tree
 
@@ -29,11 +29,11 @@ For all n ≥ 5, the least diameter is H + 2n with H = floor((3r−3)/2). For r 
 
 The proof partitions the tree at a centroid. Outside the two exceptional families, Selection.lean constructs compatible bounded heights, and SixLevels.lean and SixTables.lean calculate their exact profiles. TwinProof.lean treats the equal branches directly. StarProof.lean reduces the star to a two-label optimization.
 
-## Upper bounds and remaining hypotheses
+## The greatest diameter and all maximizing trees
 
 The manuscript's extremal theorem for n at least five is encoded by `ExactExtrema` in Extrema.lean. It includes the existence of minimizers and maximizers and equality in both directions. Shapes.lean defines all families up to graph isomorphism, including the exceptions at orders five through seven.
 
-For M = floor(n²/4), H = floor((3r−3)/2), these are the target values.
+For M = floor(n²/4), H = floor((3r−3)/2), the sharp bounds are as follows.
 
 | r | Least diameter | Greatest diameter |
 |---|---|---|
@@ -41,9 +41,33 @@ For M = floor(n²/4), H = floor((3r−3)/2), these are the target values.
 | 2 | 2n + 1 | M + floor(n/2) + 4 |
 | at least 3 | H + 2n | H + n + M, plus 1 unless n is divisible by 4 |
 
-`conditional_extrema` takes an explicit `UpperProfiles` proof for one orientation of each tree. Median.lean proves the full-exchange upper bound. Rigidity.lean proves that equality requires a path, or a fork when n is divisible by four. The other upper estimates, equality restrictions and attaining profiles still require work. See Bounds.lean and Results.lean for the full types.
+The fork is a path on n−1 vertices with a new leaf joined to the second vertex.
 
-The repository makes no claim to the general Cereceda conjecture, priority or a completed proof of the extremal classification. The small-order table and full bipartite extremal classification are outside the proved scope.
+| r | Order | All maximizers up to isomorphism |
+|---|---|---|
+| 1 | 5 | The fork |
+| 1 | 6 | The path and the double star with two leaves at each end of its central edge |
+| 1 | 7 | The path and the two trees with arm lengths (1,1,1,3) and (1,2,3) |
+| 1 | At least 8 | The path |
+| 2 | At least 5 | The path, and also the fork exactly when n is 1 modulo 4 |
+| At least 3 | At least 5 | The path, and also the fork exactly when n is 0 modulo 4 |
+
+The main comparator target `Cereceda.Verified.exact_extrema` assumes only n ≥ 5 and r ≥ 1. Unfold `ExactExtrema` and `Classified` in Extrema.lean for the quantifiers, `Diameter` in Model.lean for the least budget, and `MinimumShape` and `MaximumShape` in Shapes.lean for the graph families. The targets `one_classification`, `two_classification` and `many_classification` expose the individual formulas.
+
+### Proof map
+
+| Step | Key files | Mathematical content |
+|---|---|---|
+| Same palette | Spread, Central | A rank-sum estimate bounds the absolute deviation at a rounded midpoint |
+| One exchange | Unmarked, Opposite, ShortRays, ShortRows, ShortShapes, ShortOne | Opposite doors, equality restrictions and elimination of the spurious seven-vertex candidate |
+| Two exchanges | ExchangeTwo, Five, SharpTwo, MarkedTwo, Almost, Partner, SevenTwo, OddTwo | Two alternative placements of the unmarked colour, parity and near-equality analysis |
+| Three exchanges | Median, Rigidity, Witness | Median gap bound, path and fork rigidity, and explicit lifts |
+| Attaining endpoints | Rows, Grow, Start, Ends, Exceptions | Uniform lower bounds over all integer shifts and induction in steps of four |
+| Final comparison | Results, Sharp, Classification | Least and greatest diameters, all equality cases, existence |
+
+The auxiliary reduction lemmas accept explicit sufficient hypotheses. Classification.lean proves the result directly from graph hypotheses. There is no external tree database, exhaustive tree search or trusted evaluation of the manuscript's numerical checks. Small fixed identities and individual shapes are checked in the kernel.
+
+The scope excludes the general Cereceda conjecture and any claim of priority. The full small-order table and the extrema for general connected bipartite graphs are outside this theorem. The connected bipartite results cover mixing and pairwise distance under the stated graph hypotheses.
 
 ## Verification
 

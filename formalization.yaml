@@ -2,8 +2,8 @@ version: "v0.4"
 project:
   name: cereceda-l5-exact-diameter
   description: >
-    Exact pairwise distances and a quadratic bound for clique joins of trees.
-    The full extremal classification has explicit undischarged hypotheses.
+    Exact recolouring diameter of clique joins of trees, with recurrence,
+    both extremal values and all equality cases for trees of order at least five.
   authors: ["Hirofumi Nakano"]
   responsible_maintainers: ["Hirofumi Nakano"]
   repository: https://github.com/nakanoh/cereceda-l5-exact-diameter
@@ -43,7 +43,7 @@ sources:
     sha256: f53aefb5e25834a55f8670eea831c88159fa15e006e28c941c525350e30da1d6
     path: proof.md
     proof_sha256: fa8fb82428206fe6d779a86478fee8bf8affd2523cee8137d67a5462056e0b05
-    note: Partial formalization. The stated extremal result requires explicit mathematical hypotheses.
+    note: Main theorem for n at least five, and the recurrence for n at least two.
 automation:
   methods:
     - method: agent
@@ -58,9 +58,9 @@ review:
   reviewers: []
   notes: Automated checks and source comparison only. No independent expert sign-off.
 fidelity:
-  divergences: The sharp classification is a conditional implication. The general conjecture remains outside the scope.
+  divergences: Labelled trees on Fin n, with equality classes up to isomorphism. The full small-order and bipartite tables are outside the main theorem.
 status:
-  scope: CONDITIONAL / EXPLICIT for the extrema. SELF-CONTAINED / EXPLICIT for the exact diameter, the recurrence and all minimizers.
+  scope: SELF-CONTAINED / EXPLICIT for the main tree theorem, recurrence and diameter formulas.
   sorry_count: 0
   sorry_in_definitions: 0
   axioms: ["propext", "Quot.sound", "Classical.choice"]
@@ -83,7 +83,22 @@ status:
     - declaration: Cereceda.Verified.minimum_exists
       file: Solution.lean
       comparator_config: comparator.json
-    - declaration: Cereceda.Verified.conditional_extrema
+    - declaration: Cereceda.Verified.all_maximizers
+      file: Solution.lean
+      comparator_config: comparator.json
+    - declaration: Cereceda.Verified.maximum_exists
+      file: Solution.lean
+      comparator_config: comparator.json
+    - declaration: Cereceda.Verified.one_classification
+      file: Solution.lean
+      comparator_config: comparator.json
+    - declaration: Cereceda.Verified.two_classification
+      file: Solution.lean
+      comparator_config: comparator.json
+    - declaration: Cereceda.Verified.many_classification
+      file: Solution.lean
+      comparator_config: comparator.json
+    - declaration: Cereceda.Verified.exact_extrema
       file: Solution.lean
       comparator_config: comparator.json
 formalization:
@@ -119,4 +134,11 @@ formalization:
     - Cereceda.Verified.equal_branches
     - Cereceda.Verified.full_exchange_upper
     - Cereceda.Verified.full_exchange_necessary
-    - Cereceda.Verified.conditional_extrema
+    - Cereceda.Verified.common_upper_bound
+    - Cereceda.Verified.full_exchange_exact
+    - Cereceda.Verified.all_maximizers
+    - Cereceda.Verified.maximum_exists
+    - Cereceda.Verified.one_classification
+    - Cereceda.Verified.two_classification
+    - Cereceda.Verified.many_classification
+    - Cereceda.Verified.exact_extrema

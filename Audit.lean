@@ -27,4 +27,11 @@ import Solution
 #print axioms Cereceda.Verified.equal_branches
 #print axioms Cereceda.Verified.full_exchange_upper
 #print axioms Cereceda.Verified.full_exchange_necessary
-#print axioms Cereceda.Verified.conditional_extrema
+#print axioms Cereceda.Verified.common_upper_bound
+#print axioms Cereceda.Verified.full_exchange_exact
+#print axioms Cereceda.Verified.all_maximizers
+#print axioms Cereceda.Verified.maximum_exists
+#print axioms Cereceda.Verified.one_classification
+#print axioms Cereceda.Verified.two_classification
+#print axioms Cereceda.Verified.many_classification
+#print axioms Cereceda.Verified.exact_extrema
