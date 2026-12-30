@@ -1,0 +1,32 @@
+{
+  "challenge_module": "Challenge",
+  "solution_module": "Solution",
+  "theorem_names": [
+    "Cereceda.Verified.height_distance",
+    "Cereceda.Verified.spare_colour",
+    "Cereceda.Verified.exact_distance",
+    "Cereceda.Verified.finite_join",
+    "Cereceda.Verified.labelled",
+    "Cereceda.Verified.mixing",
+    "Cereceda.Verified.clique_upper",
+    "Cereceda.Verified.clique_witness",
+    "Cereceda.Verified.gate_zero",
+    "Cereceda.Verified.leaf_minimax",
+    "Cereceda.Verified.centroid_bound",
+    "Cereceda.Verified.twin_one",
+    "Cereceda.Verified.twin_two_three",
+    "Cereceda.Verified.exchange_two",
+    "Cereceda.Verified.exchange_three",
+    "Cereceda.Verified.algebraic_recurrence",
+    "Cereceda.Verified.slot_contraction",
+    "Cereceda.Verified.exact_diameter",
+    "Cereceda.Verified.recurrence_exact",
+    "Cereceda.Verified.bipartite_distance",
+    "Cereceda.Verified.conditional_extrema"
+  ],
+  "permitted_axioms": [
+    "propext",
+    "Quot.sound",
+    "Classical.choice"
+  ]
+}

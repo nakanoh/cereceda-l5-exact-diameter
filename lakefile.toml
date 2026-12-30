@@ -1,0 +1,80 @@
+name = "cerecedal5"
+version = "1.0.0"
+defaultTargets = ["Challenge", "Solution", "Audit"]
+
+[[require]]
+name = "mathlib"
+scope = "leanprover-community"
+rev = "v4.36.0"
+
+[[lean_lib]]
+name = "Arithmetic"
+
+[[lean_lib]]
+name = "Audit"
+
+[[lean_lib]]
+name = "Bounds"
+
+[[lean_lib]]
+name = "Challenge"
+
+[[lean_lib]]
+name = "Clique"
+
+[[lean_lib]]
+name = "Connected"
+
+[[lean_lib]]
+name = "Contraction"
+
+[[lean_lib]]
+name = "Extrema"
+
+[[lean_lib]]
+name = "Final"
+
+[[lean_lib]]
+name = "GateExtra"
+
+[[lean_lib]]
+name = "Gates"
+
+[[lean_lib]]
+name = "Height"
+
+[[lean_lib]]
+name = "HeightExtra"
+
+[[lean_lib]]
+name = "Lower"
+
+[[lean_lib]]
+name = "Model"
+
+[[lean_lib]]
+name = "One"
+
+[[lean_lib]]
+name = "Pairing"
+
+[[lean_lib]]
+name = "Profiles"
+
+[[lean_lib]]
+name = "Reduction"
+
+[[lean_lib]]
+name = "Shapes"
+
+[[lean_lib]]
+name = "Solution"
+
+[[lean_lib]]
+name = "Star"
+
+[[lean_lib]]
+name = "Three"
+
+[[lean_lib]]
+name = "Two"

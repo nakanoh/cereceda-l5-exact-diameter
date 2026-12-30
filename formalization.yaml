@@ -1,0 +1,104 @@
+version: "v0.4"
+project:
+  name: cereceda-l5-exact-diameter
+  description: >
+    Exact pairwise distances and a quadratic bound for clique joins of trees.
+    The full extremal classification has explicit undischarged hypotheses.
+  authors: ["Hirofumi Nakano"]
+  responsible_maintainers: ["Hirofumi Nakano"]
+  repository: https://github.com/nakanoh/cereceda-l5-exact-diameter
+  license: Apache-2.0
+repository:
+  url: https://github.com/nakanoh/cereceda-l5-exact-diameter
+  branch: main
+  role: substantive-development
+classification:
+  arxiv: [math.CO]
+  msc2020: ["05C15", "05C12"]
+sources:
+  - title: Cereceda's conjecture
+    type: formalization
+    relationship: background
+    repository: https://github.com/google-deepmind/formal-conjectures
+    path: FormalConjectures/Wikipedia/CerecedaConjecture.lean
+    commit: d3dbc6f0a6e87ee69238d653b045db30ca5a6c63
+    blob: 0d99cf5adf2e74519c47ca6fdc7e3a70b49c5e02
+    sha256: 0a1342b4a25437ff97b6b8825f2ac1f73479d64b57091076e9c8c3addb40c9f7
+    declaration: CerecedaConjecture.cereceda_conjecture
+    location: https://github.com/google-deepmind/formal-conjectures/blob/d3dbc6f0a6e87ee69238d653b045db30ca5a6c63/FormalConjectures/Wikipedia/CerecedaConjecture.lean
+    license: Apache-2.0
+  - title: Graph degeneracy
+    type: formalization
+    relationship: adapts
+    repository: https://github.com/google-deepmind/formal-conjectures
+    path: FormalConjecturesForMathlib/Combinatorics/SimpleGraph/Degeneracy.lean
+    commit: d3dbc6f0a6e87ee69238d653b045db30ca5a6c63
+    blob: 7a19146bea8f35c4d6dd5de817a2f4310a2e359b
+    sha256: 3fe98c6c71e99d1264855cc8d536c6c4a40f9fad641e5b475739a0747619f1a4
+    license: Apache-2.0
+  - title: Recolouring diameters of joins of cliques and trees
+    type: manuscript
+    relationship: formalizes
+    archive: FC-scout-l5-cereceda-exact-20261230.zip
+    sha256: f53aefb5e25834a55f8670eea831c88159fa15e006e28c941c525350e30da1d6
+    path: proof.md
+    proof_sha256: fa8fb82428206fe6d779a86478fee8bf8affd2523cee8137d67a5462056e0b05
+    note: Partial formalization. The stated extremal result requires explicit mathematical hypotheses.
+automation:
+  methods:
+    - method: agent
+      framework: Codex
+      models: ["GPT-6"]
+      tool_setup: Lean 4, Mathlib, local checking and GitHub Actions
+      prompting_notes: Formalize the supplied manuscript with explicit constants and audit the dependencies.
+  spend_usd: not tracked
+  notes: The author specified the source and scope. AI agents drafted the code and ran verification.
+review:
+  status: self-assessed
+  reviewers: []
+  notes: Automated checks and source comparison only. No independent expert sign-off.
+fidelity:
+  divergences: The sharp classification is a conditional implication. The general conjecture remains outside the scope.
+status:
+  scope: CONDITIONAL / EXPLICIT for the extrema. SELF-CONTAINED / EXPLICIT for the exact metric and quadratic upper bound.
+  sorry_count: 0
+  sorry_in_definitions: 0
+  axioms: ["propext", "Quot.sound", "Classical.choice"]
+  main_results:
+    - declaration: Cereceda.Verified.labelled
+      file: Solution.lean
+      comparator_config: comparator.json
+    - declaration: Cereceda.Verified.exact_distance
+      file: Solution.lean
+      comparator_config: comparator.json
+    - declaration: Cereceda.Verified.conditional_extrema
+      file: Solution.lean
+      comparator_config: comparator.json
+formalization:
+  toolchain: leanprover/lean4:v4.36.0
+  mathlib: v4.36.0
+  language: Lean 4
+  explicit_constants: true
+  proves_upstream_conjecture: false
+  comparator_targets:
+    - Cereceda.Verified.height_distance
+    - Cereceda.Verified.spare_colour
+    - Cereceda.Verified.exact_distance
+    - Cereceda.Verified.finite_join
+    - Cereceda.Verified.labelled
+    - Cereceda.Verified.mixing
+    - Cereceda.Verified.clique_upper
+    - Cereceda.Verified.clique_witness
+    - Cereceda.Verified.gate_zero
+    - Cereceda.Verified.leaf_minimax
+    - Cereceda.Verified.centroid_bound
+    - Cereceda.Verified.twin_one
+    - Cereceda.Verified.twin_two_three
+    - Cereceda.Verified.exchange_two
+    - Cereceda.Verified.exchange_three
+    - Cereceda.Verified.algebraic_recurrence
+    - Cereceda.Verified.slot_contraction
+    - Cereceda.Verified.exact_diameter
+    - Cereceda.Verified.recurrence_exact
+    - Cereceda.Verified.bipartite_distance
+    - Cereceda.Verified.conditional_extrema
