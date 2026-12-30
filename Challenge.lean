@@ -1,5 +1,6 @@
 module
-public import Contraction
+public import Results
+public import Rigidity
 public import Final
 
 /-! Challenge statements. See the README for assumptions and proof coverage. -/
@@ -113,9 +114,33 @@ theorem bipartite_distance {V : Type} [Fintype V] {G : SimpleGraph V}
         i + toll (weights d r) (place a u v) (place b u v) + k ≤ m) := by
   exact Height.bipartite_toll hc hm hx hy e hd hu
 
+theorem all_minimizers (hn : 5 ≤ n) (ht : T.IsTree) (hr : 1 ≤ r) :
+    ∃ d, Diameter T r d ∧ low n r ≤ d ∧ (d = low n r ↔ MinimumShape T r) := by
+  exact minimum_classification hn ht hr
+
+theorem minimum_exists (hn : 5 ≤ n) (hr : 1 ≤ r) :
+    ∃ G : SimpleGraph (Fin n), G.IsTree ∧ Diameter G r (low n r) := by
+  exact minimum_attained hn hr
+
+theorem star_value_exact (hn : 3 ≤ n) (ht : T.IsTree) (st : Star T) (hr : 1 ≤ r) :
+    Diameter T r (low n r) := by
+  exact StarProof.exact_value hn ht st hr
+
+theorem equal_branches (ht : T.IsTree) (tw : Twin T) : Diameter T 1 (2*n) := by
+  exact TwinProof.one_exact ht tw
+
+theorem full_exchange_upper (hn : 2 ≤ n) (ht : T.IsTree) (hs : SplitSide T s) :
+    F T s 3 ≤ n + U3 n := by
+  exact Median.F_three_le hn ht hs
+
+theorem full_exchange_necessary (hn : 5 ≤ n) (ht : T.IsTree) (hs : SplitSide T s)
+    (e : F T s 3 = n + U3 n) : MaxMany T := by
+  exact Median.F_three_necessary hn ht hs e
+
 /- The extremal classification is conditional on the displayed inputs. -/
 theorem conditional_extrema (hn : 5 ≤ n) (hr : 1 ≤ r)
-    (inputs : ∀ G : SimpleGraph (Fin n), G.IsTree → Remaining G) : ExactExtrema n r := by
-  exact classification hn hr inputs
+    (upper : ∀ G : SimpleGraph (Fin n), G.IsTree → ∃ s, SplitSide G s ∧ UpperProfiles G s) :
+    ExactExtrema n r := by
+  exact from_upper hn hr upper
 
 end Cereceda.Verified

@@ -17,6 +17,9 @@ name = "Audit"
 name = "Bounds"
 
 [[lean_lib]]
+name = "Centroid"
+
+[[lean_lib]]
 name = "Challenge"
 
 [[lean_lib]]
@@ -50,6 +53,9 @@ name = "HeightExtra"
 name = "Lower"
 
 [[lean_lib]]
+name = "Median"
+
+[[lean_lib]]
 name = "Model"
 
 [[lean_lib]]
@@ -65,7 +71,22 @@ name = "Profiles"
 name = "Reduction"
 
 [[lean_lib]]
+name = "Results"
+
+[[lean_lib]]
+name = "Rigidity"
+
+[[lean_lib]]
+name = "Selection"
+
+[[lean_lib]]
 name = "Shapes"
+
+[[lean_lib]]
+name = "SixLevels"
+
+[[lean_lib]]
+name = "SixTables"
 
 [[lean_lib]]
 name = "Solution"
@@ -74,7 +95,13 @@ name = "Solution"
 name = "Star"
 
 [[lean_lib]]
+name = "StarProof"
+
+[[lean_lib]]
 name = "Three"
+
+[[lean_lib]]
+name = "TwinProof"
 
 [[lean_lib]]
 name = "Two"

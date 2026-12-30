@@ -1,4 +1,4 @@
-**CONDITIONAL / EXPLICIT** for the extremal classification. **SELF-CONTAINED / EXPLICIT** for the exact distance formula, degeneracy and quadratic bound.
+**CONDITIONAL / EXPLICIT** for the extremal classification. **SELF-CONTAINED / EXPLICIT** for the exact distance and diameter formulas, recurrence, minimum and all minimizers.
 
 # Recolouring a clique joined to a tree
 
@@ -23,7 +23,13 @@ For any bipartition, let Fₜ be the maximum over the two proper three-colour en
 
 These are unconditional theorems for all n ≥ 2. Pairing.lean contracts chains of displaced colours, Contraction.lean passes to all endpoints, and Final.lean proves the score and recurrence. The comparator targets are `exact_diameter` and `recurrence_exact`.
 
-## Remaining hypotheses
+## The least diameter
+
+For all n ≥ 5, the least diameter is H + 2n with H = floor((3r−3)/2). For r = 1 the minimizers are the star and the tree obtained by attaching two branches of k leaves each to a common centre, with zero or one additional leaf at the centre. For r ≥ 2 the star is the unique minimizer up to isomorphism. These results are unconditional. The targets are `all_minimizers` and `minimum_exists`.
+
+The proof partitions the tree at a centroid. Outside the two exceptional families, Selection.lean constructs compatible bounded heights, and SixLevels.lean and SixTables.lean calculate their exact profiles. TwinProof.lean treats the equal branches directly. StarProof.lean reduces the star to a two-label optimization.
+
+## Upper bounds and remaining hypotheses
 
 The manuscript's extremal theorem for n at least five is encoded by `ExactExtrema` in Extrema.lean. It includes the existence of minimizers and maximizers and equality in both directions. Shapes.lean defines all families up to graph isomorphism, including the exceptions at orders five through seven.
 
@@ -35,7 +41,7 @@ For M = floor(n²/4), H = floor((3r−3)/2), these are the target values.
 | 2 | 2n + 1 | M + floor(n/2) + 4 |
 | at least 3 | H + 2n | H + n + M, plus 1 unless n is divisible by 4 |
 
-`conditional_extrema` takes an explicit `Remaining` proof for every tree. This covers the two-label star reduction, centroid and exceptional profile realizations, and sharp upper estimates with rigidity and witnesses. See Bounds.lean and Final.lean for the full types.
+`conditional_extrema` takes an explicit `UpperProfiles` proof for one orientation of each tree. Median.lean proves the full-exchange upper bound. Rigidity.lean proves that equality requires a path, or a fork when n is divisible by four. The other upper estimates, equality restrictions and attaining profiles still require work. See Bounds.lean and Results.lean for the full types.
 
 The repository makes no claim to the general Cereceda conjecture, priority or a completed proof of the extremal classification. The small-order table and full bipartite extremal classification are outside the proved scope.
 

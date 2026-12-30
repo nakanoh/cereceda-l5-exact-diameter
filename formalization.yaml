@@ -60,7 +60,7 @@ review:
 fidelity:
   divergences: The sharp classification is a conditional implication. The general conjecture remains outside the scope.
 status:
-  scope: CONDITIONAL / EXPLICIT for the extrema. SELF-CONTAINED / EXPLICIT for the exact metric and quadratic upper bound.
+  scope: CONDITIONAL / EXPLICIT for the extrema. SELF-CONTAINED / EXPLICIT for the exact diameter, the recurrence and all minimizers.
   sorry_count: 0
   sorry_in_definitions: 0
   axioms: ["propext", "Quot.sound", "Classical.choice"]
@@ -69,6 +69,18 @@ status:
       file: Solution.lean
       comparator_config: comparator.json
     - declaration: Cereceda.Verified.exact_distance
+      file: Solution.lean
+      comparator_config: comparator.json
+    - declaration: Cereceda.Verified.exact_diameter
+      file: Solution.lean
+      comparator_config: comparator.json
+    - declaration: Cereceda.Verified.recurrence_exact
+      file: Solution.lean
+      comparator_config: comparator.json
+    - declaration: Cereceda.Verified.all_minimizers
+      file: Solution.lean
+      comparator_config: comparator.json
+    - declaration: Cereceda.Verified.minimum_exists
       file: Solution.lean
       comparator_config: comparator.json
     - declaration: Cereceda.Verified.conditional_extrema
@@ -101,4 +113,10 @@ formalization:
     - Cereceda.Verified.exact_diameter
     - Cereceda.Verified.recurrence_exact
     - Cereceda.Verified.bipartite_distance
+    - Cereceda.Verified.all_minimizers
+    - Cereceda.Verified.minimum_exists
+    - Cereceda.Verified.star_value_exact
+    - Cereceda.Verified.equal_branches
+    - Cereceda.Verified.full_exchange_upper
+    - Cereceda.Verified.full_exchange_necessary
     - Cereceda.Verified.conditional_extrema

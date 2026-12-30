@@ -22,6 +22,12 @@
     "Cereceda.Verified.exact_diameter",
     "Cereceda.Verified.recurrence_exact",
     "Cereceda.Verified.bipartite_distance",
+    "Cereceda.Verified.all_minimizers",
+    "Cereceda.Verified.minimum_exists",
+    "Cereceda.Verified.star_value_exact",
+    "Cereceda.Verified.equal_branches",
+    "Cereceda.Verified.full_exchange_upper",
+    "Cereceda.Verified.full_exchange_necessary",
     "Cereceda.Verified.conditional_extrema"
   ],
   "permitted_axioms": [

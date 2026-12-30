@@ -21,4 +21,10 @@ import Solution
 #print axioms Cereceda.Verified.exact_diameter
 #print axioms Cereceda.Verified.recurrence_exact
 #print axioms Cereceda.Verified.bipartite_distance
+#print axioms Cereceda.Verified.all_minimizers
+#print axioms Cereceda.Verified.minimum_exists
+#print axioms Cereceda.Verified.star_value_exact
+#print axioms Cereceda.Verified.equal_branches
+#print axioms Cereceda.Verified.full_exchange_upper
+#print axioms Cereceda.Verified.full_exchange_necessary
 #print axioms Cereceda.Verified.conditional_extrema
